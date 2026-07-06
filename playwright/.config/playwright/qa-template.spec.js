@@ -6,6 +6,32 @@ const path = require('path');
 //   BASE_URL=http://localhost:3000 npx playwright test --config ~/.config/playwright/playwright.config.js
 const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
 
+// ---------------------------------------------------------------------------
+// Standard auth helper — copy into feature specs that require login.
+//
+// IMPORTANT: waitForURL uses a NEGATIVE check (not on /login or /register)
+// rather than listing expected post-login paths. This avoids a subtle bug:
+// if the app redirects to /dashboard but the check only lists /workout and
+// /progress, tryLogin returns false even though login succeeded, a session
+// cookie is set, and the next tryLogin call finds /login middleware-redirected
+// to /dashboard with no email input — causing a 40 s timeout.
+// ---------------------------------------------------------------------------
+async function tryLogin(page, email, password) {
+  await page.goto(`${BASE_URL}/login`);
+  await page.getByLabel(/email/i).fill(email);
+  await page.getByLabel(/password/i).fill(password);
+  await page.getByRole('button', { name: /sign in/i }).click();
+  try {
+    await page.waitForURL(
+      (url) => !url.pathname.startsWith('/login') && !url.pathname.startsWith('/register'),
+      { timeout: 8_000 },
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 test.describe('QA smoke test', () => {
   /** @type {string[]} */
   const consoleErrors = [];

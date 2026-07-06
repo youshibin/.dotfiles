@@ -3,12 +3,13 @@
 
 /** @type {import('@playwright/test').PlaywrightTestConfig} */
 module.exports = {
-  testDir: '.',
+  testDir: process.cwd(),
   timeout: 30_000,
   retries: 0,
   reporter: 'list',
   use: {
-    headless: false,
+    headless: true,
+    baseURL: process.env.BASE_URL,
     viewport: { width: 1280, height: 800 },
     screenshot: 'on',
     video: 'on',

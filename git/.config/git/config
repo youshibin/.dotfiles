@@ -18,3 +18,7 @@
 # Machine-Specific Git Configuration
 [include]
 	path = config.local
+
+# Jitsudo Projects
+[includeIf "gitdir:/Users/jyu/Projects/YUTG/jitsudo/"]
+	path = /Users/jyu/Projects/YUTG/jitsudo/.gitconfig

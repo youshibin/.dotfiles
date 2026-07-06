@@ -98,10 +98,36 @@ config.keys = {
 }
 
 -- ============================================================================
+-- HYPERLINKS
+-- ============================================================================
+
+-- Start with WezTerm's built-in rules (detects https://, http://, mailto:, etc.)
+config.hyperlink_rules = wezterm.default_hyperlink_rules()
+
+-- Absolute file paths with optional :line or :line:col suffix
+-- Matches: /Users/jyu/foo.lua  /Users/jyu/foo.lua:42  /Users/jyu/foo.lua:42:5
+table.insert(config.hyperlink_rules, {
+	regex = [[\b(\/[\w.\-\/]+(?:\.\w+)?)(?::\d+(?::\d+)?)?\b]],
+	format = "file://$1",
+})
+
+-- file:// URIs (output by some tools verbatim)
+table.insert(config.hyperlink_rules, {
+	regex = [[\bfile:\/\/\S+]],
+	format = "$0",
+})
+
+-- ============================================================================
 -- MOUSE BINDINGS
 -- ============================================================================
 
 config.mouse_bindings = {
+	-- CMD+Click opens hyperlinks (WezTerm processes CMD before Zellij sees the click)
+	{
+		event = { Up = { streak = 1, button = "Left" } },
+		mods = "CMD",
+		action = wezterm.action.OpenLinkAtMouseCursor,
+	},
 }
 
 -- ============================================================================
