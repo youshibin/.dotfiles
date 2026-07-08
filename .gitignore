@@ -50,3 +50,8 @@ Temporary Items
 # Temporary files
 *.tmp
 *.temp
+
+# Playwright — app-specific generated specs and test output (belong in project repos, not dotfiles)
+playwright/.config/playwright/*.spec.js
+playwright/.config/playwright/bugs/
+playwright/bugs/
