@@ -4,6 +4,8 @@
 !playwright/.local/
 !playwright/.local/**
 zsh/.config/zsh/.zshrc.local
+playwright/.config/playwright/playwright.config.js
+playwright/.config/playwright/qa-template.spec.js
 zsh/.config/.zshenv.local
 brew/.config/brew/Brewfile.local
 brew/.config/brew/Brewfile.lock.json

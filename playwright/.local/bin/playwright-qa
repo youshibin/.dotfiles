@@ -6,7 +6,12 @@
 #   BASE_URL=http://localhost:8080 playwright-qa --headed
 #   playwright-qa --list
 
+# playwright.config.js is machine-local (gitignored; agent-harness installs it).
+# Fall back to the tracked .example so this works on a fresh machine.
+config=~/.config/playwright/playwright.config.js
+[[ -e "$config" ]] || config="$config.example"
+
 export NODE_PATH="$(npm root -g)"
 exec npx playwright test \
-  --config ~/.config/playwright/playwright.config.js \
+  --config "$config" \
   "$@"
